@@ -1,0 +1,24 @@
+# Retention and privacy
+
+The tab **Settings → Retention** collects all periods: audit log (365 days by default), notifications (90 days), fetched archives (7 days), backups of the sites (30 days), finished jobs (180 days) and the history (730 days: closed periods of the versions of plugins, themes, WordPress and PHP, and fixed security findings), each 1 to 3650 days or “Permanent”; then nothing is deleted by itself, and the report says so. The period of the mail log (90 days) is there as well; the form **Email** only displays it. Lighthouse deletes what is older at start and every ten minutes after that; expired sessions are removed as well. The first start after an update from a version without periods removes older entries.
+
+![Retention periods](images/settings-retention.png)
+
+**Settings → GDPR** shows a report on which kinds of personal data Lighthouse stores, in the uniform structure `privacy-report/1`: header (application, kind, version, installation, created, structure), scope, the **notices** (what is kept permanently, what the operating environment determines, what goes to third parties or to a third country, what is switched off or not classified) and, per category of data under its type, data subjects, data fields, purpose, origin, storage location, retention, deletion, access and disclosure, with flags such as “Free text” or “Identifier”. Origin, storage location, retention, deletion and disclosure use fixed terms, so reports of several applications can be merged. Besides PDF and Markdown the report is available as JSON. The periods and the recipients (mail server, identity provider, services that are queried) come from the settings in force. The report names no individual people and contains no settings. A test compares the register with the database schema; a field that is not classified is shown by the report itself.
+
+![The privacy report of the instance](images/privacy-report.png)
+
+The connector brings the same report in the same structure for the data on the site (tab **Privacy report** in WordPress; in Lighthouse it is shown by the privacy tab of the connector in the settings of the site, which Lighthouse builds from the structured report). In the privacy tab of a plugin in the settings of a site, **Export as PDF** exports the report of this plugin, **All plugins of the site as PDF** the reports of all plugins of the site in one document. The connector keeps its log and the notes about the backend sign-in for 90 days, to be set in the tab **Retention**. When the connector is deleted in WordPress, it removes everything it created: keys, settings, log and the technical users.
+
+## Privacy (all sites)
+
+The menu item **Privacy** (system administrators only) collects the privacy reports in one place: first the report of this instance, then per site the reports of the plugins that show one, with version, time of reading and of the last change. Sites without a report are in the list with the reason (no plugin with a report, the permission “Settings” is missing, an error while reading). A click opens the report; **Export as PDF** merges the chosen reports, **All as PDF** all of them into one document – as a basis for a common privacy policy.
+
+- **Where from:** from connector 0.37 on, plugins supply their report structured (`privacy-report/1`, settings interface 2.4). Lighthouse checks every report: another structure is not taken over, texts and lists are limited, terms outside the fixed lists stand out as “Deviations”, and Lighthouse computes flags and notices from the values itself. The list names per report “structured” or “not structured”. The common PDF begins with the **Overview of transfers** (all recipients that are set up, across all reports) and the **Overview of notices**; then the reports follow unchanged, sorted by installation and application.
+- **Transition:** plugins without a structured report and sites with an older connector are still recognised by a tab: a tab counts as a report when its key is `privacy` or it is labelled “DSGVO”, “Datenschutz”, “Privacy” or “GDPR” and it only displays (fields `info`, read-only `rows`, actions). A tab of such a name with settings – the privacy page of WordPress, for example – does not count. Fields whose key ends in `_markdown` count as an export copy and do not appear.
+- **Requirement:** the site gives Lighthouse the permission “Settings”. An instance thus sees exactly what it also sees in the settings of the site.
+- **Currency:** **Refresh** (chosen sites) and **Refresh all** run as a job. In addition Lighthouse reads the reports once a day in the background, sites in polling mode with their next poll. The state read last is stored; the reports describe kinds of data, not people.
+
+---
+
+← [E-mail](E-mail) · [Contents](Home) · [Interface for own plugins](Interface-for-own-plugins) →

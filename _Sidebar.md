@@ -1,0 +1,17 @@
+**[WP Lighthouse – Manual](Home)**
+
+1. [Features](Features)
+2. [Security model](Security-model)
+3. [Installation and operation](Installation-and-operation)
+4. [Connecting sites](Connecting-sites)
+5. [Managing a site](Managing-a-site)
+6. [Security](Security)
+7. [Backups and restoring](Backups-and-restoring)
+8. [Plugins, themes and updates](Plugins-themes-and-updates)
+9. [Working in the interface](Working-in-the-interface)
+10. [Accounts and sign-in](Accounts-and-sign-in)
+11. [Coupling instances](Coupling-instances)
+12. [E-mail](E-mail)
+13. [Retention and privacy](Retention-and-privacy)
+14. [Interface for own plugins](Interface-for-own-plugins)
+15. [Development and limits](Development-and-limits)
