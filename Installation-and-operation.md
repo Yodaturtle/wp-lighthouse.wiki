@@ -2,12 +2,14 @@
 
 ## Installation
 
-Requirement: Docker with Compose. The image is built from the source code and runs on amd64 and ARM.
+Requirement: Docker with Compose. The ready image `ghcr.io/yodaturtle/wp-lighthouse` runs on amd64, arm64 and armv7; the example `compose.example.yml` from the repository uses the tag `1`, which follows all 1.x releases.
 
 ```bash
-docker compose -f compose.example.yml build
+docker compose -f compose.example.yml pull
 docker compose -f compose.example.yml up -d
 ```
+
+Every image of a release is rebuilt once a week with the current base packages; `pull` and `up -d` bring an installation up to date. To build the image yourself, use `build: .` instead of `image:` in a clone of the repository.
 
 Inside the container Lighthouse listens on port 8080 and belongs behind a reverse proxy with TLS. On the first visit the interface leads through the setup (language, administrator, address, emergency key).
 
