@@ -54,7 +54,7 @@ A plugin of the own repository can have a **source**: the address where its pack
 - **Check again** first asks the address whether the file changed (identifier, date of change and size the server names for the file) and loads only then. Lighthouse reads the version number from the package. A new version is stored as after “Upload only”: it is in the repository but is not released or distributed by itself.
 - **Check daily** (off by default) repeats this once a day. If the address names nothing by which a change could be recognised, the daily check loads the file only up to the **size limit** of the source (50 MB by default); above that it reports “Please check” and leaves the loading to a click. The limit applies to this case only, not to the size of a plugin.
 - If another plugin lies at the address, the same version with other content, or no valid package, the repository stays unchanged and the source shows “Failed” with the reason.
-- Addresses begin with `https://` and contain no credentials. Lighthouse follows five redirects at most, only to `https://`, and requests no addresses of its own machine or of the link-local range. The size of an upload applies (200 MB).
+- Addresses begin with `https://` and contain no credentials. Lighthouse follows five redirects at most, only to `https://`, and requests no addresses of its own machine, of the link-local range or of private networks (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7); `LIGHTHOUSE_SOURCES_ALLOW_PRIVATE=1` allows private networks. The size of an upload applies (200 MB).
 
 ## Choosing updates
 

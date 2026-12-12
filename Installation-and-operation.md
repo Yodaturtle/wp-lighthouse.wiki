@@ -29,6 +29,7 @@ The setup is possible only once. Afterwards Lighthouse also marks the key direct
 | `LIGHTHOUSE_SMTP_PASSWORD` | empty | Password of the SMTP account |
 | `LIGHTHOUSE_M365_CLIENT_SECRET` | empty | Client secret for sending through Microsoft 365 (work account) |
 | `LIGHTHOUSE_MSA_CLIENT_SECRET` | empty | Client secret for sending through a personal Microsoft account |
+| `LIGHTHOUSE_SOURCES_ALLOW_PRIVATE` | off | `1` allows plugin sources (“Add from address”) in private networks |
 | `LIGHTHOUSE_ALLOW_INSECURE` | off | `1` allows http instead of https; for development and tests only |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 | `TZ` | UTC | Time zone, for example `Europe/Berlin`; applies to the time of automatic updates |

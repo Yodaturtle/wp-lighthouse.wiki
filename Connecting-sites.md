@@ -112,7 +112,7 @@ If a site refuses connections from the Lighthouse server, or lies in a network t
 - **Answers to strangers:** the gateway knows only `/relay`, `/check`, `/healthz` (answers `ok`, for monitoring and the proxy) and `/robots.txt` (keeps search engines out). Every other address – also the front page – gets an empty 404, so nobody learns what runs there. The gateway hangs only in the network of its reverse proxy, without a port of its own to the outside.
 - **Messages** name the gateway when the gateway itself is the problem (not reachable, token refused), so that it does not appear as a fault of the site.
 
-Environment variables of the gateway: `LIGHTHOUSE_GATEWAY_TOKEN` or `LIGHTHOUSE_GATEWAY_TOKEN_FILE` (required), `LIGHTHOUSE_LISTEN` (default `:8080`), `LIGHTHOUSE_GATEWAY_ALLOW` (optional).
+Environment variables of the gateway: `LIGHTHOUSE_GATEWAY_TOKEN` or `LIGHTHOUSE_GATEWAY_TOKEN_FILE` (required), `LIGHTHOUSE_LISTEN` (default `:8080`), `LIGHTHOUSE_GATEWAY_ALLOW` (hosts or endings like `.example.org` the gateway may reach; without it, every host – the example sets it). The gateway never relays to its own machine or to link-local addresses; a site there is reported as “the gateway may not call this site”.
 
 ## A locked REST API
 
